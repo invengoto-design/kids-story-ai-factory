@@ -1,0 +1,15 @@
+name: Daily story queue (manual-safe starter)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 * * *"
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Explain queue handoff
+        run: |
+          echo "This workflow is a lightweight scheduler only."
+          echo "Run the Kaggle notebook as the GPU/production worker."
+          echo "Do not put Hugging Face or social tokens in source code."

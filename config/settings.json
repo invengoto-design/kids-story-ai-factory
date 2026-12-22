@@ -1,0 +1,14 @@
+{
+  "channel_name": "Little Hearts, Big Lessons",
+  "target_age": "4-9",
+  "language": "en",
+  "episode_minutes": 5,
+  "scene_count": 25,
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "made_for_kids": true,
+  "hf_repo_type": "dataset",
+  "hf_private": true,
+  "review_before_publish": true
+}
