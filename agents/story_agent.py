@@ -108,8 +108,26 @@ def build_story(episode_id: str, theme: str = "kindness") -> dict:
 def save_story(story: dict, out_dir: str):
     p = Path(out_dir)
     p.mkdir(parents=True, exist_ok=True)
-    (p / "story.json").write_text(json.dumps(story, indent=2), encoding="utf-8")
+
+    (p / "story.json").write_text(
+        json.dumps(story, indent=2),
+        encoding="utf-8"
+    )
+
+    narration = []
+    previous = None
+
+    for scene in story["scenes"]:
+        line = scene["narration"].strip()
+
+        if line and line != previous:
+            narration.append(line)
+
+        previous = line
+
+    narration.append(story["lesson"])
+
     (p / "narration.txt").write_text(
-        "\n\n".join(s["narration"] for s in story["scenes"]) +
-        "\n\n" + story["lesson"], encoding="utf-8"
+        "\n\n".join(narration),
+        encoding="utf-8"
     )
